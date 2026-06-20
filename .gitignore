@@ -1,0 +1,21 @@
+# Build
+server/target/
+client/dist/
+
+# Dependencies
+client/node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local

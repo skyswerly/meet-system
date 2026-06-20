@@ -1,0 +1,104 @@
+// ============================================================
+// 遇见系统 — 主题 CSS 变量（低饱和温柔配色）
+// ============================================================
+
+// ── 断点 ──
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1280px;
+
+// ── 浅色主题（默认） ──
+:root,
+.theme-light {
+  // 主色调
+  --color-primary: #e8a0b4;        // 浅粉
+  --color-primary-light: #f5d5df;  // 浅粉亮
+  --color-primary-dark: #d4859a;   // 浅粉暗
+
+  // 辅助色
+  --color-secondary: #a8c8e8;      // 浅蓝
+  --color-secondary-light: #d0e2f5;
+
+  // 背景
+  --bg-page: #fdf6f8;              // 米白粉
+  --bg-card: #ffffff;
+  --bg-hover: #fef0f3;
+  --bg-mask: rgba(0, 0, 0, 0.45);
+
+  // 文字
+  --text-primary: #4a3f42;
+  --text-secondary: #8a7e82;
+  --text-placeholder: #b8aeb2;
+  --text-inverse: #ffffff;
+
+  // 边框 & 分割
+  --border-light: #f0e0e4;
+  --border-card: #eed5dc;
+
+  // 阴影
+  --shadow-sm: 0 2px 8px rgba(232, 160, 180, 0.12);
+  --shadow-md: 0 4px 16px rgba(232, 160, 180, 0.16);
+  --shadow-lg: 0 8px 32px rgba(232, 160, 180, 0.2);
+
+  // 圆角
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-round: 50%;
+
+  // 状态色
+  --color-success: #7ecba1;
+  --color-warning: #f0c27a;
+  --color-danger: #e88a8a;
+  --color-info: #a8c8e8;
+}
+
+// ── 夜间主题 ──
+.theme-dark {
+  --color-primary: #d4859a;
+  --color-primary-light: #5a3a44;
+  --color-primary-dark: #e8a0b4;
+
+  --color-secondary: #6a8fb8;
+  --color-secondary-light: #3a5068;
+
+  --bg-page: #1a1a1f;
+  --bg-card: #24242b;
+  --bg-hover: #2e2e36;
+  --bg-mask: rgba(0, 0, 0, 0.7);
+
+  --text-primary: #e8dfe2;
+  --text-secondary: #9a9195;
+  --text-placeholder: #5a5558;
+  --text-inverse: #1a1a1f;
+
+  --border-light: #333038;
+  --border-card: #3d3640;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  --color-success: #5a9a75;
+  --color-warning: #b89450;
+  --color-danger: #b85a5a;
+  --color-info: #6a8fb8;
+}
+
+// ── 间距系统 ──
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// ── 字体 ──
+$font-family-base: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-base: 15px;
+$font-size-md: 17px;
+$font-size-lg: 20px;
+$font-size-xl: 24px;
+$font-size-xxl: 32px;

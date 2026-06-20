@@ -1,0 +1,33 @@
+# ============================================================
+# 遇见系统 — 开发环境配置
+# ============================================================
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/meet_system_dev?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: ${MAIL_USERNAME:2818348557@qq.com}
+    password: ${MAIL_PASSWORD:adopcqokoksbdhdd}
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+logging:
+  level:
+    com.sky.meet: DEBUG
+    org.springframework.security: DEBUG
+
+aliyun:
+  oss:
+    endpoint: oss-cn-beijing.aliyuncs.com     # 你实际的 region
+    access-key-id: ${OSS_ACCESS_KEY_ID}        # 你的 AccessKey ID
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET}      # 你的 AccessKey Secret
+    bucket-name: meet-system-dev               # 你的 Bucket 名

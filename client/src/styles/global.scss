@@ -1,0 +1,123 @@
+// ============================================================
+// 遇见系统 — 全局样式
+// ============================================================
+@import 'variables';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  line-height: 1.6;
+  // 移动端禁止橡皮筋效果时页面抖动
+  overscroll-behavior: none;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  &:hover { color: var(--color-primary-dark); }
+}
+
+// 滚动条美化
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-card);
+  border-radius: 3px;
+  &:hover { background: var(--text-placeholder); }
+}
+
+// ── Element Plus 主题覆盖 ──
+// 按钮
+.el-button--primary {
+  --el-button-bg-color: var(--color-primary);
+  --el-button-border-color: var(--color-primary);
+  --el-button-hover-bg-color: var(--color-primary-dark);
+  --el-button-hover-border-color: var(--color-primary-dark);
+  --el-button-active-bg-color: var(--color-primary-dark);
+  border-radius: var(--radius-sm);
+}
+
+.el-button {
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+// 输入框
+.el-input__wrapper {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--border-light) inset;
+  &:hover { box-shadow: 0 0 0 1px var(--color-primary-light) inset; }
+}
+.el-input.is-focus .el-input__wrapper {
+  box-shadow: 0 0 0 1px var(--color-primary) inset;
+}
+
+// 卡片
+.el-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+}
+
+// 对话框
+.el-dialog {
+  border-radius: var(--radius-lg);
+}
+
+// 加载
+.el-loading-spinner .circular circle {
+  stroke: var(--color-primary);
+}
+
+// 防止 Vue 编译前模板闪烁
+[v-cloak] {
+  display: none !important;
+}
+
+// ── 通用工具类 ──
+.card-soft {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+// 爱心装饰点
+.heart-dot::before {
+  content: '♥';
+  color: var(--color-primary-light);
+  margin-right: 6px;
+  font-size: 0.8em;
+}

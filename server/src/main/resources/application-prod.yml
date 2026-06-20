@@ -1,0 +1,39 @@
+# ============================================================
+# 遇见系统 — 生产环境配置
+# 敏感信息全部通过环境变量注入，此文件仅包含非敏感默认值
+# ============================================================
+
+spring:
+  datasource:
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+
+logging:
+  level:
+    com.sky.meet: INFO
+    org.springframework.security: WARN
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+aliyun:
+  oss:
+    endpoint: ${OSS_ENDPOINT}
+    bucket-name: ${OSS_BUCKET_NAME:meet-system-prod}
+
+server:
+  port: ${SERVER_PORT:8080}
+  # 生产建议前置 Nginx HTTPS，Tomcat 仅监听本地回环
