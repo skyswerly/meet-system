@@ -30,6 +30,9 @@ export default defineConfig({
   },
 
   server: {
+    allowedHosts: [
+      'blurry-humility-storage.ngrok-free.dev' // 允许ngrok 域名访问
+    ],
     port: 5173,
     host: '0.0.0.0',
     // 开发代理 — 将 /api 转发到后端 Spring Boot

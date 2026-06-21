@@ -39,6 +39,17 @@ function navigateTo(item) {
 const showLogout = ref(false)
 let hideTimer = null
 
+// 移动端底部导航 — 含 SVG 图标
+const mobileNavItems = [
+  { ...navItems[0], svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>' },
+  { ...navItems[1], svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M18 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M21 14v4a2 2 0 0 1-2 2"/><path d="M17 20a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>' },
+  { ...navItems[2], svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+  { ...navItems[3], svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' },
+  { ...navItems[4], svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' },
+  { ...navItems[5], svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
+  { ...navItems[7], svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' },
+]
+
 function goProfile() { router.push('/profile') }
 
 function onAvatarEnter() { clearTimeout(hideTimer); showLogout.value = true }
@@ -127,14 +138,10 @@ coupleStore.fetchSpaceInfo()
 
     <!-- 移动端底部导航 -->
     <nav v-if="isMobile" class="bottom-nav">
-      <div
-        v-for="item in navItems.slice(0, 6)"
-        :key="item.path"
-        class="bottom-nav-item"
-        :class="{ active: activeNav === item.path }"
-        @click="navigateTo(item)"
-      >
-        <el-icon :size="22"><component :is="item.icon" /></el-icon>
+      <div v-for="item in mobileNavItems" :key="item.path"
+           class="bottom-nav-item" :class="{ active: activeNav === item.path }"
+           @click="navigateTo(item)">
+        <div class="nav-icon" v-html="item.svg" />
         <span class="bottom-nav-label">{{ item.label }}</span>
       </div>
     </nav>
@@ -273,31 +280,41 @@ coupleStore.fetchSpaceInfo()
 
   // ── 移动端底部导航 ──
   .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 64px;
-    background: var(--bg-card);
-    border-top: 1px solid var(--border-card);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    display: flex; justify-content: space-around; align-items: center;
     z-index: 100;
+    padding: 0 4px;
     padding-bottom: env(safe-area-inset-bottom);
 
     .bottom-nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      color: var(--text-secondary);
-      transition: color 0.2s;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; color: rgba(0,0,0,0.35);
+      transition: all 0.2s ease; padding: 6px 10px; border-radius: 10px;
+      flex: 1; max-width: 64px;
 
-      &.active { color: var(--color-primary); }
-      .bottom-nav-label { font-size: 10px; }
+      &.active {
+        color: var(--color-primary);
+        .nav-icon { transform: scale(1.1); }
+      }
+      .nav-icon {
+        transition: transform 0.2s ease;
+        display: flex; align-items: center; justify-content: center;
+        :deep(svg) { display: block; }
+      }
+      .bottom-nav-label { font-size: 10px; font-weight: 500; white-space: nowrap; }
     }
+  }
+
+  // 夜间模式底部导航
+  &.is-mobile .bottom-nav {
+    background: rgba(36,36,43,0.85);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    .bottom-nav-item { color: rgba(255,255,255,0.35); }
   }
 }
 </style>

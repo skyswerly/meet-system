@@ -25,6 +25,9 @@ logging:
     com.sky.meet: DEBUG
     org.springframework.security: DEBUG
 
+cors:
+  allowed-origins: "*"
+
 aliyun:
   oss:
     endpoint: oss-cn-beijing.aliyuncs.com     # 你实际的 region
