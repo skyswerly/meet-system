@@ -46,7 +46,8 @@ a {
 }
 
 // ── Element Plus 主题覆盖 ──
-// 按钮
+
+// 按钮 — 浪漫粉主色调 + 平滑过渡
 .el-button--primary {
   --el-button-bg-color: var(--color-primary);
   --el-button-border-color: var(--color-primary);
@@ -54,21 +55,25 @@ a {
   --el-button-hover-border-color: var(--color-primary-dark);
   --el-button-active-bg-color: var(--color-primary-dark);
   border-radius: var(--radius-sm);
+  transition: all 0.25s ease;
+  &:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 }
 
 .el-button {
   border-radius: var(--radius-sm);
   font-weight: 500;
+  transition: all 0.2s ease;
 }
 
-// 输入框
+// 输入框 — 柔和聚焦
 .el-input__wrapper {
   border-radius: var(--radius-sm);
   box-shadow: 0 0 0 1px var(--border-light) inset;
+  transition: box-shadow 0.25s ease;
   &:hover { box-shadow: 0 0 0 1px var(--color-primary-light) inset; }
 }
 .el-input.is-focus .el-input__wrapper {
-  box-shadow: 0 0 0 1px var(--color-primary) inset;
+  box-shadow: 0 0 0 2px var(--color-primary-light) inset;
 }
 
 // 卡片
@@ -78,46 +83,57 @@ a {
   box-shadow: var(--shadow-sm);
 }
 
-// 对话框
+// 对话框 — 圆润弹出
 .el-dialog {
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.el-message-box { border-radius: var(--radius-md); }
+
+// 加载动画
+.el-loading-spinner .circular circle { stroke: var(--color-primary); }
+
+// 标签
+.el-tag { border-radius: 6px; font-weight: 500; }
+
+// 分页
+.el-pagination .el-pager li.is-active {
+  background-color: var(--color-primary);
+  border-radius: 4px;
 }
 
-// 加载
-.el-loading-spinner .circular circle {
-  stroke: var(--color-primary);
-}
+// 浮动提示
+.el-popper { border-radius: 8px; }
 
-// 防止 Vue 编译前模板闪烁
-[v-cloak] {
-  display: none !important;
-}
+// 防止 Vue 编译前闪烁
+[v-cloak] { display: none !important; }
 
 // ── 通用工具类 ──
 .card-soft {
   background: var(--bg-card);
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
   &:hover {
     box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
 }
 
 // 爱心装饰点
 .heart-dot::before {
   content: '♥';
-  color: var(--color-primary-light);
+  color: var(--color-primary);
   margin-right: 6px;
   font-size: 0.8em;
+  opacity: 0.7;
 }

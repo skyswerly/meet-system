@@ -1,5 +1,6 @@
 // ============================================================
-// 遇见系统 — 主题 CSS 变量（低饱和温柔配色）
+// 遇见系统 — 情侣浪漫主题 · Soft UI Evolution
+// 设计系统: Romantic Rose + Warm Gold Accent
 // ============================================================
 
 // ── 断点 ──
@@ -7,38 +8,38 @@ $breakpoint-mobile: 768px;
 $breakpoint-tablet: 1024px;
 $breakpoint-desktop: 1280px;
 
-// ── 浅色主题（默认） ──
+// ── 浅色主题（默认）· 玫瑰金浪漫配色 ──
 :root,
 .theme-light {
-  // 主色调
-  --color-primary: #e8a0b4;        // 浅粉
-  --color-primary-light: #f5d5df;  // 浅粉亮
-  --color-primary-dark: #d4859a;   // 浅粉暗
+  // 主色调 — 浪漫玫瑰粉
+  --color-primary: #d4687c;
+  --color-primary-light: #fce4ec;
+  --color-primary-dark: #c15a6e;
 
-  // 辅助色
-  --color-secondary: #a8c8e8;      // 浅蓝
-  --color-secondary-light: #d0e2f5;
+  // 辅助色 — 温暖金色
+  --color-secondary: #d49b6a;
+  --color-secondary-light: #fdf0e6;
 
-  // 背景
-  --bg-page: #fdf6f8;              // 米白粉
+  // 背景 — 温柔米粉
+  --bg-page: #fef9fa;
   --bg-card: #ffffff;
-  --bg-hover: #fef0f3;
-  --bg-mask: rgba(0, 0, 0, 0.45);
+  --bg-hover: #fff0f3;
+  --bg-mask: rgba(0, 0, 0, 0.40);
 
   // 文字
-  --text-primary: #4a3f42;
-  --text-secondary: #8a7e82;
-  --text-placeholder: #b8aeb2;
+  --text-primary: #3d2e33;
+  --text-secondary: #7a6b70;
+  --text-placeholder: #b8a8ad;
   --text-inverse: #ffffff;
 
   // 边框 & 分割
-  --border-light: #f0e0e4;
-  --border-card: #eed5dc;
+  --border-light: #f3e4e8;
+  --border-card: #ecd5db;
 
-  // 阴影
-  --shadow-sm: 0 2px 8px rgba(232, 160, 180, 0.12);
-  --shadow-md: 0 4px 16px rgba(232, 160, 180, 0.16);
-  --shadow-lg: 0 8px 32px rgba(232, 160, 180, 0.2);
+  // 阴影 — 温柔扩散
+  --shadow-sm: 0 2px 12px rgba(212, 104, 124, 0.10);
+  --shadow-md: 0 4px 20px rgba(212, 104, 124, 0.14);
+  --shadow-lg: 0 8px 36px rgba(212, 104, 124, 0.18);
 
   // 圆角
   --radius-sm: 8px;
@@ -47,42 +48,42 @@ $breakpoint-desktop: 1280px;
   --radius-round: 50%;
 
   // 状态色
-  --color-success: #7ecba1;
-  --color-warning: #f0c27a;
-  --color-danger: #e88a8a;
-  --color-info: #a8c8e8;
+  --color-success: #6dbd8e;
+  --color-warning: #e2b96c;
+  --color-danger: #d4686a;
+  --color-info: #8fabcc;
 }
 
-// ── 夜间主题 ──
+// ── 夜间主题 · 深玫瑰暗调 ──
 .theme-dark {
-  --color-primary: #d4859a;
-  --color-primary-light: #5a3a44;
-  --color-primary-dark: #e8a0b4;
+  --color-primary: #d4687c;
+  --color-primary-light: #4a2632;
+  --color-primary-dark: #e88a9c;
 
-  --color-secondary: #6a8fb8;
-  --color-secondary-light: #3a5068;
+  --color-secondary: #c98b56;
+  --color-secondary-light: #3d2a1e;
 
-  --bg-page: #1a1a1f;
-  --bg-card: #24242b;
-  --bg-hover: #2e2e36;
-  --bg-mask: rgba(0, 0, 0, 0.7);
+  --bg-page: #1b1517;
+  --bg-card: #231c1f;
+  --bg-hover: #2d2327;
+  --bg-mask: rgba(0, 0, 0, 0.65);
 
-  --text-primary: #e8dfe2;
-  --text-secondary: #9a9195;
-  --text-placeholder: #5a5558;
-  --text-inverse: #1a1a1f;
+  --text-primary: #e8dde0;
+  --text-secondary: #a09498;
+  --text-placeholder: #5e5458;
+  --text-inverse: #1b1517;
 
-  --border-light: #333038;
-  --border-card: #3d3640;
+  --border-light: #342a2e;
+  --border-card: #3f3338;
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.55);
 
-  --color-success: #5a9a75;
-  --color-warning: #b89450;
-  --color-danger: #b85a5a;
-  --color-info: #6a8fb8;
+  --color-success: #4d8a65;
+  --color-warning: #a88142;
+  --color-danger: #ac4949;
+  --color-info: #5d7fa3;
 }
 
 // ── 间距系统 ──
@@ -94,7 +95,8 @@ $spacing-xl: 32px;
 $spacing-xxl: 48px;
 
 // ── 字体 ──
-$font-family-base: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..700;1,6..12,300..700&display=swap');
+$font-family-base: 'Nunito Sans', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
 $font-size-xs: 12px;
 $font-size-sm: 13px;
 $font-size-base: 15px;
